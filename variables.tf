@@ -20,11 +20,19 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.data_factory_managed_private_endpoints : (
+        can(regex("^([[:alnum:]][-._[:alnum:]]{0,78}[_[:alnum:]])$", v.name))
+      )
+    ])
+    error_message = "invalid Data Factory Managed Private Endpoint name, must match the regular expression ^^([[:alnum:]][-._[:alnum:]]{0,78}[_[:alnum:]])$"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.data_factory_managed_private_endpoints : (
         v.fqdns == null || (alltrue([for x in v.fqdns : length(x) > 0]))
       )
     ])
     error_message = "must not be empty"
   }
-  # Note: 6 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 5 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
