@@ -6,5 +6,14 @@ resource "azurerm_data_factory_managed_private_endpoint" "data_factory_managed_p
   target_resource_id = each.value.target_resource_id
   fqdns              = each.value.fqdns
   subresource_name   = each.value.subresource_name
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+    }
+  }
 }
 

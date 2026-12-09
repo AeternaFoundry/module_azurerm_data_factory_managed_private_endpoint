@@ -8,6 +8,10 @@ Required:
 Optional:
     - fqdns
     - subresource_name
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
 EOT
 
   type = map(object({
@@ -16,6 +20,11 @@ EOT
     target_resource_id = string
     fqdns              = optional(list(string))
     subresource_name   = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
